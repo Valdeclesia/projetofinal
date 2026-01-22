@@ -1,0 +1,24 @@
+import "./styles/theme.css";
+import "./styles/global.css";
+import { ProductList } from "./components/ProductList";
+import { Header } from "./components/Header";
+import { Route, Routes } from "react-router";
+import { Cart } from "./components/Cart";
+
+export default function App() {
+
+  return (
+    <>
+      <ToastContainer />
+      <CartProvider>
+        <Header />
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/signin" element={<Login value="signin" />} />
+          <Route path="/register" element={<Login value="register" />} />
+        </Routes>
+      </CartProvider>
+    </>
+  );
+}
